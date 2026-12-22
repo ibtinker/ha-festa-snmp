@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to a Festa AP",
+        "description": "Turn on SNMPv1/v2c for the site in the Festa controller first.",
+        "data": {
+          "host": "AP IP address",
+          "community": "SNMP community string"
+        }
+      },
+      "devices": {
+        "title": "Choose clients to track",
+        "description": "Connected to this AP right now: {connected}",
+        "data": {
+          "devices": "Clients to track",
+          "scan_interval": "Check every",
+          "away_delay": "Away delay"
+        },
+        "data_description": {
+          "devices": "One per line, for example: My phone=AA:BB:CC:DD:EE:FF",
+          "away_delay": "How long a client must be gone from this AP before it is marked away."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The AP did not answer. Check the IP address, the community string, and that SNMP is on.",
+      "invalid_devices": "Each line must be Name=MAC, and no name or MAC may repeat."
+    },
+    "abort": {
+      "already_configured": "This AP is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tracked clients",
+        "description": "Connected to this AP right now: {connected}",
+        "data": {
+          "devices": "Clients to track",
+          "scan_interval": "Check every",
+          "away_delay": "Away delay"
+        },
+        "data_description": {
+          "devices": "One per line, for example: My phone=AA:BB:CC:DD:EE:FF",
+          "away_delay": "How long a client must be gone from this AP before it is marked away."
+        }
+      }
+    },
+    "error": {
+      "invalid_devices": "Each line must be Name=MAC, and no name or MAC may repeat."
+    }
+  }
+}
