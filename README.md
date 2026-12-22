@@ -8,11 +8,11 @@ Client table confirmed on a **Festa F52-Outdoor**. Other Festa models may work i
 
 1. In the Festa controller, open your site, then **Settings > Services > SNMP**. Turn on SNMPv1/v2c and set a community string.
 2. Reserve a fixed IP address for the AP in your router.
-3. On each phone, turn off the private/random MAC address for your home Wi-Fi.
+3. Make sure each phone keeps the same MAC address on your home Wi-Fi. A random MAC that stays fixed per network also works; if you use several network names, track one MAC for each.
 
 ## Install
 
-1. In HACS, open the three-dot menu > **Custom repositories**. Add this repository's URL with the type **Integration**.
+1. In HACS (**Settings > Marketplace** from Home Assistant 2026.11), open **Custom repositories**. Add this repository's URL with the type **Integration**.
 2. Download **TP-Link Festa SNMP Tracker** and restart Home Assistant.
 3. Go to **Settings > Devices & services > Add integration** and search for **Festa**.
 4. Enter the AP's IP address and community string.

@@ -5,9 +5,12 @@ Standard library only, and independent of Home Assistant.
 
 from __future__ import annotations
 
+import logging
 import random
 import re
 import socket
+
+_LOGGER = logging.getLogger(__name__)
 
 SNMP_PORT = 161
 TIMEOUT = 2.0
@@ -19,6 +22,9 @@ MAX_REQUESTS = 50  # safety stop, far above any real client count
 CLIENT_MAC_OID = (1, 3, 6, 1, 4, 1, 11863, 10, 1, 1, 2, 1, 2)
 
 _MAC_RE = re.compile(r"[0-9A-F]{2}(:[0-9A-F]{2}){5}")
+
+# The AP may wrap the text, for example with quotes or a trailing NUL byte.
+_REPLY_MAC_RE = re.compile(r"[0-9A-Fa-f]{2}(?:[-:][0-9A-Fa-f]{2}){5}")
 
 _INTEGER = 0x02
 _OCTET_STRING = 0x04
@@ -158,6 +164,7 @@ def fetch_client_macs(host: str, community: str) -> set[str]:
             sock.connect((host, SNMP_PORT))
             for _ in range(MAX_REQUESTS):
                 rows = _query(sock, community, oid)
+                _LOGGER.debug("Reply from %s after %s: %s", host, oid, rows)
                 if not rows:
                     return macs
                 for row_oid, tag, value in rows:
@@ -168,8 +175,10 @@ def fetch_client_macs(host: str, community: str) -> set[str]:
                     ):
                         return macs
                     oid = row_oid
-                    if mac := normalize_mac(value.decode("latin-1")):
-                        macs.add(mac)
+                    if match := _REPLY_MAC_RE.search(value.decode("latin-1")):
+                        macs.add(match[0].upper().replace("-", ":"))
+                    else:
+                        _LOGGER.warning("Unexpected client value from AP: %r", value)
     except OSError as err:
         raise FestaSnmpError(f"cannot reach {host}: {err}") from err
     return macs
